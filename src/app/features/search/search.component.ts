@@ -6,7 +6,7 @@ import { GithubService } from '../../services/github.service';
   templateUrl: './search.component.html'
 })
 export class SearchComponent {
-  users: any[] = [];
+  user_list: any[] = [];
   loading = false;
   query = '';
 
@@ -17,7 +17,7 @@ export class SearchComponent {
     // BUG: This call is broken (wrong endpoint or missing RxJS)
     this.github.searchUsers(this.query).subscribe({
       next: (res: any) => {
-        this.users = res.items;
+        this.user_list = res.items;
         this.loading = false;
       },
       error: () => {
