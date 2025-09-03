@@ -1,0 +1,14 @@
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0.5rem;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+}
