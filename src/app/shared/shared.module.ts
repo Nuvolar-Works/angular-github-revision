@@ -6,6 +6,6 @@ import { UserCardComponent } from './user-card/user-card.component';
 @NgModule({
   declarations: [LoaderComponent, UserCardComponent],
   imports: [CommonModule],
-  exports: [LoaderComponent]
+  exports: [LoaderComponent, UserCardComponent]
 })
 export class SharedModule { }

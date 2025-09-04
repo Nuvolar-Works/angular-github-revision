@@ -3,6 +3,6 @@
   <button (click)="search()">Search</button>
 </div>
 <app-loader *ngIf="loading"></app-loader>
-<div *ngIf="user_list.length">
-  <app-user-card *ngFor="let user of users" [user]="user"></app-user-card>
+<div *ngIf="userList?.length">
+  <app-user-card *ngFor="let user of userList" [user]="user"></app-user-card>
 </div>
