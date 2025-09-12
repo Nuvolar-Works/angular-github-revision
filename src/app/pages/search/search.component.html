@@ -1,8 +1,8 @@
 <div>
-  <input [(ngModel)]="query" placeholder="Search GitHub users" />
+  <input [(ngModel)]="querySearchValue" placeholder="Search GitHub users" />
   <button (click)="search()">Search</button>
 </div>
-<app-loader *ngIf="loading"></app-loader>
+<app-loader></app-loader>
 <div *ngIf="userList?.length">
   <app-user-card *ngFor="let user of userList" [user]="user"></app-user-card>
 </div>

@@ -1,0 +1,22 @@
+// src/assets/styles/tools/_breakpoints.scss
+
+// Desktop breakpoint
+@mixin desktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+// Tablet breakpoint
+@mixin tablet {
+  @media (min-width: 768px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+// Mobile breakpoint
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}

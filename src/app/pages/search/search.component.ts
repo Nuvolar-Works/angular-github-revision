@@ -7,21 +7,21 @@ import { GithubService } from '../../services/github.service';
 })
 export class SearchComponent {
   userList: any[] = [];
-  loading = false;
-  query = '';
+  isUserLoading: boolean = false;
+  querySearchValue: string = '';
 
   constructor(private github: GithubService) { }
 
   search() {
-    this.loading = true;
+    this.isUserLoading = true;
     // BUG: This call is broken (wrong endpoint or missing RxJS)
-    this.github.searchUsers(this.query).subscribe({
+    this.github.searchUsers(this.querySearchValue).subscribe({
       next: (res: any) => {
         this.userList = res.items;
-        this.loading = false;
+        this.isUserLoading = false;
       },
       error: () => {
-        this.loading = false;
+        this.isUserLoading = false;
       }
     });
   }

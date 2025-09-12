@@ -1,0 +1,11 @@
+[class="dark-theme"] {
+  --background-color: #{$color-black};
+  --text-color: #{$color-white};
+  --border-color: #{$color-light-gray};
+}
+
+[class="light-theme"] {
+  --background-color: #{$color-white};
+  --text-color: #{$color-black};
+  --border-color: #{$color-gray};
+}

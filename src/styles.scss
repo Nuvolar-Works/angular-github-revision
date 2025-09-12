@@ -1,1 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tools/tools.main';
+@import 'themes/themes.main'; 
+@import 'base/base.main'; 
+
+
+body {
+  background: var(--background-color);
+  color: var(--text-color);
+}

@@ -7,9 +7,12 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'angular-github-revision';
+  currentTheme: 'light' | 'dark' = 'light';
 
-  // TODO: Implement theme toggle logic
+  // Toggle between light and dark themes
   toggleTheme() {
-    // Not implemented
+    this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+    document.body.classList.toggle('dark-theme', this.currentTheme === 'dark');
+    document.body.classList.toggle('light-theme', this.currentTheme === 'light');
   }
 }
