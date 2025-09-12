@@ -25,7 +25,7 @@
     ],
     "paths": {
       "@app/services": ["src/app/core/services/index.ts"],
-      //"@app/store": ["src/app/core/store/index"],
+      "@app/store": ["src/app/core/store/index"],
       "@shared/models": ["src/app/shared/models/index.ts"],
       "@shared/components": ["src/app/shared/components/index.ts"],
     }
