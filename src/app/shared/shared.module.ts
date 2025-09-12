@@ -1,11 +1,12 @@
+import * as components from './components';
+
 import { CommonModule } from '@angular/common';
-import { LoaderComponent } from './loader/loader.component';
 import { NgModule } from '@angular/core';
-import { UserCardComponent } from './user-card/user-card.component';
+;
 
 @NgModule({
-  declarations: [LoaderComponent, UserCardComponent],
+  declarations: [components.LoaderComponent, components.UserCardComponent],
   imports: [CommonModule],
-  exports: [LoaderComponent, UserCardComponent]
+  exports: [components.LoaderComponent, components.UserCardComponent]
 })
 export class SharedModule { }
