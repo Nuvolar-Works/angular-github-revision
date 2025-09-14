@@ -1,6 +1,7 @@
-import { Observable, of } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 
-import { HttpClient } from '@angular/common/http';
+import { API_CONSTANTS } from '@shared/constants';
 import { Injectable } from '@angular/core';
 import { User } from '@shared/models';
 
@@ -8,11 +9,26 @@ import { User } from '@shared/models';
 export class GithubService {
   constructor(private http: HttpClient) { }
 
-  searchUsers(query: string): Observable<User[]> {
-    // BUG: This endpoint or logic is intentionally broken
-    //return this.http.get(`https://api.github.com/usersz?q=${query}`);
-    return of([]);
+  searchUsers(query: string): Observable<User[]> {    
+    return this.http
+			.get(
+				`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.SEARCH_USERS}?q=${query}`
+			)
+			.pipe(
+				map((response: any ) =>
+					response.items.map((item: User) => ({
+            id: item.id,
+            login: item.login,
+            avatar_url: item.avatar_url
+          }))
+				),
+				catchError((error: HttpErrorResponse) => throwError(error))
+			);
+   
   }
 
+  getUserDetail(userLogin: string): Observable<any> {
+    return this.http.get(`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.USERS}/${userLogin}`);
+  }
   // TODO: Add methods for user details, followers, repos
 }

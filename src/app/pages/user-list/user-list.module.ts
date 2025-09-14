@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
 import { UserListComponent } from './user-list.component';
@@ -10,7 +10,7 @@ import { UserListComponent } from './user-list.component';
   imports: [
     CommonModule,
     SharedModule,
-    FormsModule,
+    ReactiveFormsModule,
     RouterModule.forChild([{ path: '', component: UserListComponent }])
   ]
 })

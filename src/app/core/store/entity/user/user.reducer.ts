@@ -8,13 +8,11 @@ import { User } from '@shared/models';
 export const userAdapter = createEntityAdapter<User>();
 
 export interface UserState extends EntityState<User>{
-	userId: number;
-	userName: string;
+	isUserListLoading: boolean;
 }
 
 const initialState: UserState = userAdapter.getInitialState({
-	userId: 0,
-	userName: '',
+	isUserListLoading: false
 	
 });
 
@@ -23,15 +21,16 @@ export const initialUserState = initialState;
 const userReducerFn = createReducer(
 	initialState,
 	on(userActions.searchUser, (state) => ({
-		...state
-	})),
-	on(userActions.searchUserSuccess, (state, { userList }) => ({
 		...state,
-		...userList
+		isUserListLoading: true
 	})),
+	on(userActions.searchUserSuccess, (state, { userList }) => userAdapter.setAll(userList, {
+			...state,
+			isUserListLoading: false
+		})),
 	on(userActions.searchUserFailure, (state, { payload }) => ({
 		...state,
-		payload
+		isUserListLoading: false
 	})),
 );
 

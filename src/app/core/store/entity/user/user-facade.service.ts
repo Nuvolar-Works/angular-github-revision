@@ -1,4 +1,4 @@
-import * as fromUserSelector from './user.selectors';
+import * as fromUserSelectors from './user.selectors';
 import * as userActions from './user.actions';
 
 import { Store, select } from '@ngrx/store';
@@ -14,10 +14,14 @@ import { User } from '@shared/models';
 export class UserFacadeService {
 	
 	userList$: Observable<User[]>;
+	isUserListLoading$: Observable<boolean>;
 
 	constructor(private store: Store<AppState>) {
 		this.userList$ = this.store.pipe(
-			select(fromUserSelector.getAllUsers)
+			select(fromUserSelectors.getAllUsers)
+		);
+		this.isUserListLoading$ = this.store.pipe(
+			select(fromUserSelectors.getLoadingState)
 		);
 
 	}

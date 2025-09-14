@@ -1,14 +1,20 @@
 .user-card {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   padding: 0.5rem;
-  border: 1px solid #eee;
-  border-radius: 4px;
-  margin-bottom: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+
+  &:hover
+  {
+    background-color: var(--hover-background-color);
+  }
   img {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 50%;
   }
 }

@@ -9,4 +9,7 @@ export const {
 	selectTotal: getTotalUsers
 } = userAdapter.getSelectors(getUserState);
 
-
+export const getLoadingState = createSelector(
+	getUserState,
+	(state: UserState) => state.isUserListLoading
+);

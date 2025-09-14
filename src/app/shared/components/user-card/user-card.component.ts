@@ -1,4 +1,7 @@
 import { Component, Input } from '@angular/core';
+import { EventEmitter, Output } from '@angular/core';
+
+import { User } from '@shared/models';
 
 @Component({
     selector: 'app-user-card',
@@ -7,5 +10,11 @@ import { Component, Input } from '@angular/core';
     standalone: false
 })
 export class UserCardComponent {
-  @Input() user: any;
+  @Input() user: User = {} as User;
+  @Output() userDetailsEmitter = new EventEmitter<string>();
+
+  public onClick(userLogin: string | undefined): void {
+    if(userLogin !== undefined){
+    this.userDetailsEmitter.emit(userLogin);}
+  }
 }

@@ -3,3 +3,15 @@ body{
     margin: 0;
     padding: 0;
 }   
+
+input, button {
+    font-family: "Arial", sans-serif;
+    font-size: 1rem;
+    border: 0.125rem solid var(--border-color);
+    border-radius: 0;
+    padding: 0.25rem;
+
+    &:focus {
+        outline: none;
+    }
+}

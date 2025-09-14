@@ -1,0 +1,8 @@
+@import "tools/_breakpoints";
+.user-list-container {
+  &__results-list{
+    @include desktop {
+      max-width: 56.25rem;
+    }
+  }
+}

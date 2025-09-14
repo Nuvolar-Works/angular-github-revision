@@ -1,4 +1,5 @@
 export interface User {
-	userId: number;
-	userName: string;
+	id: number;
+	login: string;
+	avatar_url: string;
 }
