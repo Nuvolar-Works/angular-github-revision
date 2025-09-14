@@ -1,6 +1,6 @@
 <div>
   <input [(ngModel)]="querySearchValue" placeholder="Search GitHub users" />
-  <button (click)="search()">Search</button>
+  <button (click)="onSearch()">Search</button>
 </div>
 <app-loader></app-loader>
 <div *ngIf="userList?.length">

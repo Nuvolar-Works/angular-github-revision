@@ -1,18 +1,18 @@
 import { Component } from '@angular/core';
 
 @Component({
-    selector: 'app-search',
-    templateUrl: './search.component.html',
+    selector: 'user-list',
+    templateUrl: './user-list.component.html',
     standalone: false
 })
-export class SearchComponent {
+export class UserListComponent {
   userList: any[] = [];
   isUserLoading: boolean = false;
   querySearchValue: string = '';
 
   constructor() { }
 
-  search() {
+  onSearch() {
     this.isUserLoading = true;
     // BUG: This call is broken (wrong endpoint or missing RxJS)
     // this.github.searchUsers(this.querySearchValue).subscribe({

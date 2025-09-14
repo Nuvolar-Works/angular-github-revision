@@ -5,7 +5,7 @@ import { NgModule } from '@angular/core';
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./pages/search/search.module').then(m => m.SearchModule)
+    loadChildren: () => import('./pages/user-list/user-list.module').then(m => m.UserListModule)
   },
   {
     path: 'user/:login',
