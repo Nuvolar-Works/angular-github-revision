@@ -13,3 +13,20 @@ export const getLoadingState = createSelector(
 	getUserState,
 	(state: UserState) => state.isUserListLoading
 );
+
+export const getCurrentPage = createSelector(
+	getUserState,
+	(state: UserState) => state.currentPage
+);
+
+export const getCurrentSearchValue = createSelector(
+	getUserState,
+	(state: UserState) => state.searchValue
+);
+
+export const getPageLimitState = createSelector(
+	getUserState, getTotalUsers,
+	(state: UserState, totalUsers: number) => {
+		return state?.totalResults === totalUsers
+	}
+);

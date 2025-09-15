@@ -1,8 +1,10 @@
 import { debounceTime, filter, map } from 'rxjs/operators';
 
+import { API_CONSTANTS } from '@shared/constants';
 import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
 import { User } from '@shared/models';
 import { UserFacadeService } from '../../core/store/entity/user/user-facade.service';
 
@@ -15,17 +17,31 @@ import { UserFacadeService } from '../../core/store/entity/user/user-facade.serv
 export class UserListComponent {
   userList$: Observable<User[]>;
   isUserListLoading$: Observable<boolean>;
-  searchControl = new FormControl('');
+  isUserListLimitReached$: Observable<boolean>;
+  searchControl: FormControl = new FormControl('');
+  currentPage: number = 0;
 
-  constructor(private userFacade: UserFacadeService) {
+  constructor(private userFacade: UserFacadeService, private router: Router) {
     this.userList$ = this.userFacade.userList$;
     this.isUserListLoading$ = this.userFacade.isUserListLoading$;
+    this.isUserListLimitReached$ = this.userFacade.isUserListLimitReached$
     this.searchControl.valueChanges.pipe(
       map(val => typeof val === 'string' ? val : ''),
       filter(val => val.length > 2),
       debounceTime(800)
     ).subscribe((searchValue: string) => {
+      this.currentPage = 1;
       this.userFacade.getUserList(searchValue);
     });
   }
+
+  public onLoadMoreUsers(): void {
+    this.currentPage++;
+    this.userFacade.getMoreUsers(this.currentPage);
+  }
+
+  public onUserClick(userLogin: string): void {
+    this.router.navigate([`/${API_CONSTANTS.URLS.USER_DETAILS}`, userLogin]);
+  }
+
 }

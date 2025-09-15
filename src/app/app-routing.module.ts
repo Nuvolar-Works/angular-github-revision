@@ -9,7 +9,7 @@ const routes: Routes = [
   },
   {
     path: 'user/:login',
-    loadChildren: () => import('./pages/user/user.module').then(m => m.UserModule)
+    loadChildren: () => import('./pages/user-details/user-details.module').then(m => m.UserDetailsModule)
   },
   { path: '**', redirectTo: '' }
 ];

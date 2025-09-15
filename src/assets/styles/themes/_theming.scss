@@ -3,6 +3,7 @@
   --text-color: #{$color-white};
   --border-color: #{$color-light-gray};
   --hover-background-color: #{$color-black};
+  --link-color: #{$color-light-green};
 }
 
 [class="light-theme"] {
@@ -10,4 +11,5 @@
   --text-color: #{$color-black};
   --border-color: #{$color-gray};
   --hover-background-color: #{$color-light-gray};
+  --link-color: #{$color-dark-green};
 }

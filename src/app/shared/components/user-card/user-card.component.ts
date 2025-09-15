@@ -10,11 +10,11 @@ import { User } from '@shared/models';
     standalone: false
 })
 export class UserCardComponent {
-  @Input() user: User = {} as User;
-  @Output() userDetailsEmitter = new EventEmitter<string>();
+  @Input() user: User | undefined = {} as User;
+  @Output() onCardClick = new EventEmitter<string>();
 
   public onClick(userLogin: string | undefined): void {
     if(userLogin !== undefined){
-    this.userDetailsEmitter.emit(userLogin);}
+    this.onCardClick.emit(userLogin);}
   }
 }

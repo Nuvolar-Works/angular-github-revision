@@ -4,4 +4,10 @@ export class API_CONSTANTS {
         SEARCH_USERS: 'search/users',
         USERS: 'users',
     };
+	public static URLS = {
+        USER_DETAILS: 'user',
+    };
+	public static URL_PARAMS = {
+        LOGIN: 'login',
+    };
 }

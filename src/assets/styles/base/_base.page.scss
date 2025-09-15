@@ -15,3 +15,12 @@ input, button {
         outline: none;
     }
 }
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}

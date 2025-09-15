@@ -9,10 +9,16 @@ export const userAdapter = createEntityAdapter<User>();
 
 export interface UserState extends EntityState<User>{
 	isUserListLoading: boolean;
+	currentPage: number;
+	searchValue: string;
+	totalResults: number;
 }
 
 const initialState: UserState = userAdapter.getInitialState({
-	isUserListLoading: false
+	isUserListLoading: false,
+	currentPage: 0,
+	searchValue: '',
+	totalResults: 0
 	
 });
 
@@ -20,15 +26,31 @@ export const initialUserState = initialState;
 
 const userReducerFn = createReducer(
 	initialState,
-	on(userActions.searchUser, (state) => ({
+	on(userActions.searchUser, (state, { searchValue }) => ({
 		...state,
-		isUserListLoading: true
+		isUserListLoading: true,
+		searchValue
 	})),
-	on(userActions.searchUserSuccess, (state, { userList }) => userAdapter.setAll(userList, {
+	on(userActions.searchUserSuccess, (state, { userList, totalResults }) => userAdapter.setAll(userList, {
+			...state,
+			isUserListLoading: false,
+			currentPage: 1,
+			totalResults
+	})),
+	on(userActions.searchUserFailure, (state, { payload }) => ({
+		...state,
+		isUserListLoading: false
+	})),
+	on(userActions.loadMoreUsers, (state, { pageNum }) => ({
+		...state,
+		isUserListLoading: true,
+		currentPage: pageNum
+	})),
+	on(userActions.loadMoreUsersSuccess, (state, { userList }) => userAdapter.addMany(userList, {
 			...state,
 			isUserListLoading: false
-		})),
-	on(userActions.searchUserFailure, (state, { payload }) => ({
+	})),
+	on(userActions.loadMoreUsersFailure, (state, { payload }) => ({
 		...state,
 		isUserListLoading: false
 	})),

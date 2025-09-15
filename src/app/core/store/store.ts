@@ -1,5 +1,6 @@
 import * as fromRouter from '@ngrx/router-store';
 import * as fromUser from './entity/user';
+import * as fromUserDetails from './view/user-details';
 
 import {
 	ActivatedRouteSnapshot,
@@ -14,6 +15,7 @@ export interface AppState {
 	router: fromRouter.RouterReducerState<RouterStateUrl>;
 	//core: fromCore.CoreState;	
 	user: fromUser.UserState;
+	userDetails: fromUserDetails.UserDetailsState;
 }
 
 // Combine here all reducers
@@ -21,18 +23,21 @@ export const AppReducers: ActionReducerMap<AppState> = {
 	router: fromRouter.routerReducer,
 	//core: fromCore.coreReducer,
 	user: fromUser.userReducer,
+	userDetails: fromUserDetails.userDetailsReducer,
 };
 
 // Place effects here
 export const AppEffects = [
 	//fromCore.CoreEffects,	
-	fromUser.UserEffects
+	fromUser.UserEffects,
+	fromUserDetails.UserDetailsEffects
 ];
 
 // Add initialAppState for fallback
 export const initialAppState: AppState = {
   router: null as any, // or provide a valid initial router state
-  user: fromUser.initialUserState
+  user: fromUser.initialUserState,
+  userDetails: fromUserDetails.initialUserDetailsState
 };
 
 /**
@@ -58,8 +63,3 @@ export class CustomSerializer
 	}
 }
 
-// export function clearState(reducer) {
-// 	return function (state, action) {
-// 		return reducer(state, action);
-// 	};
-// }

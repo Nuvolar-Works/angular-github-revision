@@ -1,0 +1,20 @@
+<h2 class="ml-4">User Details</h2>
+<section class="user-details-container m-4 grid mt-2">
+   <section class="user-details-container user-details-container__user_info col-12">
+    <p>User Information</p>
+    <div *ngIf="(userInfo$ | async) as userDetails" class="flex flex-row align-items-start">
+      <img [src]="userDetails.avatar_url" alt="avatar" width="100" />
+      <div class="flex flex-column align-items-start ml-4">
+      <span class="mb-1"><label class="mr-1">Name:</label>{{ userDetails.name }}</span>
+      <span class="mb-1"><label class="mr-1">Location:</label>{{ userDetails.location }}</span>
+      <span class="mb-1"><label class="mr-1">Blog:</label><a href="userDetails.blog" target="_blank">{{userDetails.blog }}</a></span>
+      <span class="mb-1"><label class="mr-1">Bio:</label>{{ userDetails.bio }}</span>
+      </div>
+      </div>
+   </section>
+   <section class="user-details-container user-details-container__user_repos col-6"></section>
+   <section class="user-details-container user-details-container__user_followers col-6"></section>
+</section>
+<section class="user-details-container user-details-container__loader mt-2 w-full flex justify-content-center" *ngIf="isUserInfoLoading$ | async">
+  <app-loader></app-loader>
+</section>

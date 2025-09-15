@@ -1,13 +1,14 @@
 <div class="user-list-container m-4 flex flex-column justify-content-center align-items-center">
   <section class="user-list-container user-list-container__search">
     <input [formControl]="searchControl" placeholder="Search GitHub users" />
-    <!-- <button (click)="onSearch()">Search</button> -->
+  </section>
+  <section class="user-list-container user-list-container__results-list grid mt-2" *ngIf="(userList$ | async)?.length">
+    <app-user-card *ngFor="let user of (userList$ | async)" class="col mt-2" [user]="user" (onCardClick)="onUserClick($event)"></app-user-card>
   </section>
   <section class="user-list-container user-list-container__loader mt-2 w-full flex justify-content-center" *ngIf="isUserListLoading$ | async">
     <app-loader></app-loader>
   </section>
-
-  <section class="user-list-container user-list-container__results-list grid mt-2" *ngIf="(userList$ | async)?.length">
-    <app-user-card *ngFor="let user of (userList$ | async)" class="col mt-2" [user]="user"></app-user-card>
+  <section>
+    <button (click)="onLoadMoreUsers()" *ngIf="(userList$ | async)?.length && !(isUserListLoading$ | async) &&!(isUserListLimitReached$ | async)">Load more results</button>
   </section>
 </div>
