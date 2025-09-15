@@ -54,6 +54,12 @@ const userReducerFn = createReducer(
 		...state,
 		isUserListLoading: false
 	})),
+	on(userActions.clearUserList, (state) => userAdapter.removeAll({
+		...state,
+		currentPage: 0,
+		totalResults: 0,
+		searchValue: ''
+	}))
 );
 
 export function userReducer(state: UserState | undefined, action: Action) {

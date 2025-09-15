@@ -2,21 +2,21 @@
 
 // Desktop breakpoint
 @mixin desktop {
-  @media (min-width: 1025px) {
+  @media (min-width: 64.0625rem) {
     @content;
   }
 }
 
 // Tablet breakpoint
 @mixin tablet {
-  @media (min-width: 768px) and (max-width: 1024px) {
+  @media (min-width: 48rem) and (max-width: 64rem) {
     @content;
   }
 }
 
 // Mobile breakpoint
 @mixin mobile {
-  @media (max-width: 767px) {
+  @media (max-width: 47.9375rem) {
     @content;
   }
 }

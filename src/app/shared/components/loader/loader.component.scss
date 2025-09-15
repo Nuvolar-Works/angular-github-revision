@@ -9,9 +9,9 @@
       content: "";
       box-sizing: border-box;
       position: absolute;
-      inset: 0px;
+      inset: 0;
       border-radius: 50%;
-      border: 5px solid var(--border-color);
+      border: 0.3125rem solid var(--border-color);
       animation: prixClipFix 2s linear infinite ;
     }
 

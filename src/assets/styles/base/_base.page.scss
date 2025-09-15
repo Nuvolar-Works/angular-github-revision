@@ -16,6 +16,10 @@ input, button {
     }
 }
 
+button {
+    cursor: pointer;
+}
+
 a {
     color: var(--link-color);
     text-decoration: none;
@@ -27,4 +31,12 @@ a {
 
 label {
     font-weight: bold;
+}
+
+hr {
+    border: none;
+    border-top: 0.125rem solid var(--border-color);
+    margin: 0.5rem 0;
+    width: 100%;
+    height: auto;
 }

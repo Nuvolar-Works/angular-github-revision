@@ -1,14 +1,18 @@
-<div class="">
-<section class="flex flex-row justify-content-between align-items-center ml-4 mr-4">
-  <h2>User Details</h2>
-  <button (click)="onNavigateToUserSearch()">Search users</button>
+<div class="flex flex-column justify-content-between align-items-center">
+<section class=" user-details-container flex flex-row justify-content-between align-items-center w-full">
+  <h2 class="ml-4">User Details</h2>
+  <button class="mr-4" (click)="onNavigateToUserSearch()">Search users</button>
 </section>
 <section class="user-details-container m-4 grid mt-2">
    <section class=" user-details-container__info col-12">
     <h3>User Information</h3>
+    <section class="user-details-container__loader mt-2 w-full flex justify-content-center" *ngIf="(isUserInfoLoading$ | async)">
+  <app-loader></app-loader>
+</section>
     <div *ngIf="(userInfo$ | async) as userDetails" class="flex flex-row align-items-start">
-      <img [src]="userDetails.avatar_url" alt="avatar" width="100" />
+      <img [src]="userDetails.avatar_url" alt="avatar" />
       <div class="flex flex-column align-items-start ml-4">
+      <span class="mb-1"><label class="mr-1">Git User:</label>{{ userDetails?.login }}</span>
       <span class="mb-1"><label class="mr-1">Name:</label>{{ userDetails?.name }}</span>
       <span class="mb-1"><label class="mr-1">Location:</label>{{ userDetails?.location }}</span>
       <span class="mb-1"><label class="mr-1">Blog:</label><a href="{{userDetails?.blog}}" target="_blank">{{userDetails?.blog }}</a></span>
@@ -18,17 +22,25 @@
    </section>
    <section class="user-details-container user-details-container__repos col-12 md:col-6">
       <h3>User Repositories</h3>
-      <article *ngFor="let repo of (userRepos$ | async)" class="flex flex-column align-items-start">
+      <div class="scroll-container">
+        <section class="user-details-container__loader mt-2 w-full flex justify-content-center" *ngIf="(isUserReposLoading$ | async)">
+  <app-loader></app-loader>
+</section>
+      <article *ngFor="let repo of (userRepos$ | async)" class="flex flex-column align-items-start mb-1">
         <span class="mb-1"><label class="mr-1">Name:</label><a href="{{repo?.html_url}}" target="_blank">{{ repo?.name }}</a></span>
         <span class="mb-1"><label class="mr-1">Description:</label>{{ repo?.description }}</span>
+        <hr>
       </article>
+      </div>
    </section>
    <section class="user-details-container user-details-container__followers col-12 md:col-6">
     <h3>User Followers</h3>
+    <div class="scroll-container">
+      <section class="user-details-container__loader mt-2 w-full flex justify-content-center" *ngIf="(isUserFollowersLoading$ | async)">
+        <app-loader></app-loader>
+      </section>
     <app-user-card *ngFor="let follower of (userFollowers$ | async)" class="inline-block mt-2" [user]="follower"></app-user-card>
+    </div>
    </section>
-</section>
-<section class="user-details-container user-details-container__loader mt-2 w-full flex justify-content-center" *ngIf="isUserInfoLoading$ | async">
-  <app-loader></app-loader>
 </section>
 </div>

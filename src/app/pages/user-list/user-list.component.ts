@@ -15,19 +15,21 @@ import { UserFacadeService } from '../../core/store/entity/user/user-facade.serv
     standalone: false
 })
 export class UserListComponent {
-  userList$: Observable<User[]>;
-  isUserListLoading$: Observable<boolean>;
-  isUserListLimitReached$: Observable<boolean>;
-  searchControl: FormControl = new FormControl('');
-  currentPage: number = 0;
+  public minCharsNeeded: number = 3;
+  public userList$: Observable<User[]>;
+  public isUserListLoading$: Observable<boolean>;
+  public isUserListLimitReached$: Observable<boolean>;
+  public searchControl: FormControl = new FormControl('');
+  private currentPage: number = 0;
 
   constructor(private userFacade: UserFacadeService, private router: Router) {
+    this.userFacade.clearUserList();
     this.userList$ = this.userFacade.userList$;
     this.isUserListLoading$ = this.userFacade.isUserListLoading$;
     this.isUserListLimitReached$ = this.userFacade.isUserListLimitReached$
     this.searchControl.valueChanges.pipe(
       map(val => typeof val === 'string' ? val : ''),
-      filter(val => val.length > 2),
+      filter(val => val.length >= this.minCharsNeeded),
       debounceTime(800)
     ).subscribe((searchValue: string) => {
       this.currentPage = 1;

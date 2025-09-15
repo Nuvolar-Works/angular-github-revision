@@ -53,7 +53,7 @@ const userReducerFn = createReducer(
 	on(userActions.loadUserFollowersSuccess, (state, { userFollowers }) => ({
 			...state,
 			userFollowers,
-			isUserReposLoading: false
+			isUserFollowersLoading: false
 	})),
 	on(
 		userActions.loadUserDetailsFailure, 
@@ -61,7 +61,9 @@ const userReducerFn = createReducer(
 		userActions.loadUserFollowersFailure, 
 		(state, { payload }) => ({
 		...state,
-		isUserInfoLoading: false
+		isUserInfoLoading: false,
+		isUserReposLoading: false,
+		isUserFollowersLoading: false
 	}))
 );
 

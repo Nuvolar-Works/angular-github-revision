@@ -37,4 +37,8 @@ export class UserFacadeService {
 	getMoreUsers(pageNum: number): void {
 		this.store.dispatch(userActions.loadMoreUsers({pageNum}));
 	}
+	
+	clearUserList(): void {
+		this.store.dispatch(userActions.clearUserList());
+	}
 }

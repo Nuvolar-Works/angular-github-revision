@@ -9,15 +9,23 @@
     &__info {
       img {
         border: 0.125rem solid var(--border-color);
+        width: 6.5rem;
+        height: 6.5rem;
       }
     }
     &__followers{
       app-user-card {
         width: 46%;
-        margin-right: 0;
+        margin-right: 4%;
         &:nth-child(2n) {
-          margin-right: 4%;
+          margin-right: 0;
         }
       }
     }
+}
+
+.scroll-container {
+  max-height: 31.25rem;
+  overflow-y: auto;
+  width: 100%;
 }
