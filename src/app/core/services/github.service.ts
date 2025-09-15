@@ -1,9 +1,9 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { User, UserDetails, UserFollower, UserRepository } from '@shared/models';
 
 import { API_CONSTANTS } from '@shared/constants';
 import { Injectable } from '@angular/core';
-import { User } from '@shared/models';
 
 @Injectable({ providedIn: 'root' })
 export class GithubService {
@@ -30,16 +30,40 @@ export class GithubService {
    
   }
 
-  getUserDetails(userLogin: string): Observable<any> {
-    return this.http.get(`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.USERS}/${userLogin}`);
+  getUserDetails(userLogin: string): Observable<UserDetails> {
+    return this.http.get(`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.USERS}/${userLogin}`) as Observable<UserDetails>;
   }
 
-  //  getUserRepositories(username: string): Observable<Array<UserRepositories>> {
-  //   return this.http.get<Array<UserRepositories>>(`${gitHubUserDetailEndpoint}/${username}/repos`, this.options);
-  // }
+  getUserRepositories(userLogin: string): Observable<{ userRepos: UserRepository[] }> {
+    return this.http.get(`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.USERS}/${userLogin}/${API_CONSTANTS.ENDPOINTS.REPOS}`)
+    .pipe(
+				map((response: any ) => {
+					const userRepos: UserRepository[] = response.map((item: UserRepository, key: number) => ({
+            id: key,
+            name: item.name,
+            description: item.description,
+            html_url: item.html_url
+          }));
+  
+          return { userRepos };
+  }),
+				catchError((error: HttpErrorResponse) => throwError(error))
+			);
+  }
 
-  // getUserFollowers(username: string): Observable<Array<UserFollower>> {
-  //   return this.http.get<Array<UserFollower>>(`${gitHubUserDetailEndpoint}/${username}/followers`, this.options)
-  // }
-  // TODO: Add methods for user details, followers, repos
+   getUserFollowers(userLogin: string): Observable<{ userFollowers: UserFollower[] }> {
+    return this.http.get(`${API_CONSTANTS.GITHUB_BASE_URL}${API_CONSTANTS.ENDPOINTS.USERS}/${userLogin}/${API_CONSTANTS.ENDPOINTS.FOLLOWERS}`)
+    .pipe(
+				map((response: any ) => {
+					const userFollowers: UserFollower[] = response.map((item: UserFollower, key: number) => ({
+            id: key,
+            login: item.login,
+            avatar_url: item.avatar_url
+          }));
+  
+          return { userFollowers };
+  }),
+				catchError((error: HttpErrorResponse) => throwError(error))
+			);
+  }
 }

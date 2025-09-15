@@ -15,3 +15,16 @@ export interface UserDetails {
   email: string;
   blog: string;
 }
+
+export interface UserRepository {
+	id: number
+  name: string;
+  description: string;
+  html_url: string;
+}
+
+export interface UserFollower {
+  id: number
+  login: string
+  avatar_url: string
+}

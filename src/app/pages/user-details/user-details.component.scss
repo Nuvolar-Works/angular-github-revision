@@ -1,0 +1,23 @@
+
+  @import "tools/_breakpoints";
+
+  
+  .user-details-container{
+     @include desktop {
+      max-width: 56.25rem;
+    }
+    &__info {
+      img {
+        border: 0.125rem solid var(--border-color);
+      }
+    }
+    &__followers{
+      app-user-card {
+        width: 46%;
+        margin-right: 0;
+        &:nth-child(2n) {
+          margin-right: 4%;
+        }
+      }
+    }
+}

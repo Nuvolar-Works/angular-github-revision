@@ -2,19 +2,26 @@ import * as userActions from './user-details.actions';
 
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter } from '@ngrx/entity';
-
-import { UserDetails } from '@shared/models';
+import { UserDetails, UserFollower, UserRepository } from '@shared/models';
 
 export const userDetailsAdapter = createEntityAdapter<UserDetails>();
 
 export interface UserDetailsState extends EntityState<UserDetails>{
 	isUserInfoLoading: boolean;
+	isUserReposLoading: boolean;
+	isUserFollowersLoading: boolean;
 	userInfo: UserDetails | null;
+	userRepos: UserRepository[] | null;
+	userFollowers: UserFollower[] | null;
 }
 
 const initialState: UserDetailsState = userDetailsAdapter.getInitialState({
 	isUserInfoLoading: false,
-	userInfo: null
+	isUserReposLoading: false,
+	isUserFollowersLoading: false,
+	userInfo: null,
+	userRepos: null,
+	userFollowers: null
 });
 
 export const initialUserDetailsState = initialState;
@@ -30,7 +37,29 @@ const userReducerFn = createReducer(
 			userInfo: userDetails,
 			isUserInfoLoading: false
 	})),
-	on(userActions.loadUserDetailsFailure, (state, { payload }) => ({
+	on(userActions.loadUserRepositories, (state) => ({
+		...state,
+		isUserReposLoading: true
+	})),
+	on(userActions.loadUserRepositoriesSuccess, (state, { userRepos }) => ({
+			...state,
+			userRepos,
+			isUserReposLoading: false
+	})),
+	on(userActions.loadUserFollowers, (state) => ({
+		...state,
+		isUserFollowersLoading: true
+	})),
+	on(userActions.loadUserFollowersSuccess, (state, { userFollowers }) => ({
+			...state,
+			userFollowers,
+			isUserReposLoading: false
+	})),
+	on(
+		userActions.loadUserDetailsFailure, 
+		userActions.loadUserRepositoriesFailure, 
+		userActions.loadUserFollowersFailure, 
+		(state, { payload }) => ({
 		...state,
 		isUserInfoLoading: false
 	}))

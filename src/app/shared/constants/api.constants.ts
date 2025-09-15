@@ -3,6 +3,8 @@ export class API_CONSTANTS {
 	public static ENDPOINTS = {
         SEARCH_USERS: 'search/users',
         USERS: 'users',
+        REPOS: 'repos',
+        FOLLOWERS: 'followers',
     };
 	public static URLS = {
         USER_DETAILS: 'user',
