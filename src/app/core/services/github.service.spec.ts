@@ -6,7 +6,7 @@ import { GithubService } from './github.service';
 import { TestBed } from '@angular/core/testing';
 
 const mockUser: User = { id: 1, login: 'octocat', avatar_url: 'avatar.png' };
-const mockUserDetails: UserDetails = { id: 1, login: 'octocat', avatar_url: 'avatar.png', name: 'Octo Cat', bio: '', followers: 0, following: 0 };
+const mockUserDetails: UserDetails = { id: 1, login: 'octocat', avatar_url: 'avatar.png', name: 'Octo Cat', bio: '', blog: '', company: '', email: '', location: '' };
 const mockUserRepo: UserRepository = { id: 1, name: 'repo', description: 'desc', html_url: 'url' };
 const mockUserFollower: UserFollower = { id: 1, login: 'octocat', avatar_url: 'avatar.png' };
 

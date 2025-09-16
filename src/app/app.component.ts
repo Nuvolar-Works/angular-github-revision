@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ThemeMode } from '@shared/constants';
 
 @Component({
     selector: 'app-root',
@@ -7,16 +8,16 @@ import { Component } from '@angular/core';
     standalone: false
 })
 export class AppComponent {
-  title: string = 'angular-github-revision';
-  currentTheme: 'light' | 'dark' = 'light';
+  currentTheme: ThemeMode = ThemeMode.LIGHT;
 
   constructor() {
-    document.body.classList.add('light-theme');
+    document.body.classList.add(this.currentTheme);
   }
+  
   // Toggle between light and dark themes
   public toggleTheme() {
-    this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
-    document.body.classList.toggle('dark-theme', this.currentTheme === 'dark');
-    document.body.classList.toggle('light-theme', this.currentTheme === 'light');
+    this.currentTheme = this.currentTheme === ThemeMode.LIGHT ? ThemeMode.DARK : ThemeMode.LIGHT;
+    document.body.classList.toggle(ThemeMode.DARK, this.currentTheme === ThemeMode.DARK);
+    document.body.classList.toggle(ThemeMode.LIGHT, this.currentTheme === ThemeMode.LIGHT);
   }
 }
