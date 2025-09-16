@@ -2,6 +2,13 @@
   @import "tools/_breakpoints";
 
   
+  :host {
+    display: block;
+    height: calc(100vh - 120px);
+    width: auto;
+    overflow-y: scroll;
+  }
+  
   .user-details-container{
      @include desktop {
       max-width: 56.25rem;

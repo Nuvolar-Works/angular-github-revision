@@ -28,8 +28,8 @@ export class UserListComponent {
     this.isUserListLoading$ = this.userFacade.isUserListLoading$;
     this.isUserListLimitReached$ = this.userFacade.isUserListLimitReached$
     this.searchControl.valueChanges.pipe(
-      map(val => typeof val === 'string' ? val : ''),
-      filter(val => val.length >= this.minCharsNeeded),
+      map((val: string) => typeof val === 'string' ? val : ''),
+      filter((val: string) => val.length >= this.minCharsNeeded),
       debounceTime(800)
     ).subscribe((searchValue: string) => {
       this.currentPage = 1;
