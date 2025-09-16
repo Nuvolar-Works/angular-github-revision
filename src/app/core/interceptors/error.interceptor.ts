@@ -1,22 +1,34 @@
-import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import {
+	HttpErrorResponse,
+	HttpEvent,
+	HttpHandler,
+	HttpInterceptor,
+	HttpRequest
+} from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 
 import { Injectable } from '@angular/core';
+import { MessageService } from 'primeng/api';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    return next.handle(req).pipe(
-      catchError((error: HttpErrorResponse) => {
-        // You can add custom error handling logic here
-        console.error('HTTP Error:', error);
+	constructor(private messageService: MessageService) {}
+	intercept(
+		req: HttpRequest<any>,
+		next: HttpHandler
+	): Observable<HttpEvent<any>> {
+		return next.handle(req).pipe(
+			catchError((error: HttpErrorResponse) => {
+				console.error('HTTP Error:', error);
+				this.messageService.add({
+					severity: 'error',
+					summary: 'Error',
+					sticky: true,
+					detail: error.message || 'An unknown error occurred'
+				});
 
-        // Optionally, show a user-friendly message or handle specific status codes
-        // Example:
-        // if (error.status === 401) { ... }
-
-        return throwError(() => error);
-      })
-    );
-  }
+				return throwError(() => error);
+			})
+		);
+	}
 }

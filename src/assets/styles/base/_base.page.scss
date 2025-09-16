@@ -1,48 +1,51 @@
-body{
-    font-family: "Arial", sans-serif;
-    margin: 0;
-    padding: 0;
-}   
+body {
+	font-family: 'Arial', sans-serif;
+	margin: 0;
+	padding: 0;
+}
 
-input, button {
-    font-family: "Arial", sans-serif;
-    font-size: 1rem;
-    border: 0.125rem solid var(--border-color);
-    border-radius: 0;
-    padding: 0.25rem;
+input,
+button {
+	font-family: 'Arial', sans-serif;
+	font-size: 1rem;
+	border: 0.125rem solid var(--border-color);
+	border-radius: 0;
+	padding: 0.25rem;
 
-    &:focus {
-        outline: none;
-    }
+	&:focus {
+		outline: none;
+	}
 }
 
 button {
-    cursor: pointer;
-    box-shadow: 0px 0px 0px -3px var(--box-shadow-10);
-    transition: all 0.2s ease-in-out;
-    &:hover {
-       box-shadow: 8px 8px 0px -3px var(--box-shadow-10);
-       transform: translate(-8px, -8px);
-    }
+	cursor: pointer;
+	&.basic {
+		box-shadow: 0px 0px 0px -3px var(--box-shadow-10);
+		transition: all 0.2s ease-in-out;
+		&:hover {
+			box-shadow: 8px 8px 0px -3px var(--box-shadow-10);
+			transform: translate(-8px, -8px);
+		}
+	}
 }
 
 a {
-    color: var(--link-color);
-    text-decoration: none;
+	color: var(--link-color);
+	text-decoration: none;
 
-    &:hover {
-        text-decoration: underline;
-    }
+	&:hover {
+		text-decoration: underline;
+	}
 }
 
 label {
-    font-weight: bold;
+	font-weight: bold;
 }
 
 hr {
-    border: none;
-    border-top: 0.125rem solid var(--border-color);
-    margin: 0.5rem 0;
-    width: 100%;
-    height: auto;
+	border: none;
+	border-top: 0.125rem solid var(--border-color);
+	margin: 0.5rem 0;
+	width: 100%;
+	height: auto;
 }
