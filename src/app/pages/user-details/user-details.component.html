@@ -91,6 +91,7 @@
 					*ngFor="let follower of userFollowers$ | async"
 					class="inline-block mt-2"
 					[user]="follower"
+					[isClickEnabled]="false"
 				></app-user-card>
 			</div>
 		</section>

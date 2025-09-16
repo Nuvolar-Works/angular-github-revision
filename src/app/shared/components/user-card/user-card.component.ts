@@ -11,6 +11,7 @@ import { User } from '@shared/models';
 })
 export class UserCardComponent {
 	@Input() user: User | undefined = {} as User;
+	@Input() isClickEnabled: boolean = true;
 	@Output() onCardClick = new EventEmitter<string>();
 
 	public onClick(userLogin: string | undefined): void {
