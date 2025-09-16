@@ -19,8 +19,7 @@ export class UserDetailsEffects {
 		private action$: Actions,
 		private store: Store<AppState>,
 		private router: Router,
-		private githubService: GithubService,
-
+		private githubService: GithubService
 	) {}
 
 	loadUserDetails$ = createEffect(() =>
@@ -34,7 +33,7 @@ export class UserDetailsEffects {
 							userDetails
 						};
 					}),
-					catchError((error) => {						
+					catchError((error) => {
 						return of({
 							type: userActions.LOAD_USER_DETAILS_FAILURE,
 							payload: error
@@ -50,13 +49,13 @@ export class UserDetailsEffects {
 			ofType(userActions.loadUserRepositories),
 			switchMap((action) =>
 				this.githubService.getUserRepositories(action.userLogin).pipe(
-					map((response: {userRepos: UserRepository[]}) => {
+					map((response: { userRepos: UserRepository[] }) => {
 						return {
 							type: userActions.LOAD_USER_REPOS_SUCCESS,
 							userRepos: response.userRepos
 						};
 					}),
-					catchError((error) => {						
+					catchError((error) => {
 						return of({
 							type: userActions.LOAD_USER_REPOS_FAILURE,
 							payload: error
@@ -72,13 +71,13 @@ export class UserDetailsEffects {
 			ofType(userActions.loadUserFollowers),
 			switchMap((action) =>
 				this.githubService.getUserFollowers(action.userLogin).pipe(
-					map((response: {userFollowers: UserFollower[]}) => {
+					map((response: { userFollowers: UserFollower[] }) => {
 						return {
 							type: userActions.LOAD_USER_FOLLOWERS_SUCCESS,
 							userFollowers: response.userFollowers
 						};
 					}),
-					catchError((error) => {						
+					catchError((error) => {
 						return of({
 							type: userActions.LOAD_USER_FOLLOWERS_FAILURE,
 							payload: error

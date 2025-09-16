@@ -4,5 +4,13 @@
 	"semi": true,
 	"singleQuote": true,
 	"useTabs": true,
-	"bracketSpacing": true
+	"bracketSpacing": true,
+	"overrides": [
+		{
+			"files": "**/*.css, **/*.scss",
+			"options": {
+				"singleQuote": false
+			}
+		}
+	]
 }

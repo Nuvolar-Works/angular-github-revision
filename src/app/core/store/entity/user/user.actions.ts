@@ -10,12 +10,13 @@ export const LOAD_MORE_USERS_SUCCESS = '[USER] LOAD MORE USERS SUCCESS';
 export const LOAD_MORE_USERS_FAILURE = '[USER] LOAD MORE USERS FAILURE';
 export const CLEAR_USER_LIST = '[USER] CLEAR USER LIST';
 
-export const searchUser = createAction(SEARCH_USER,
+export const searchUser = createAction(
+	SEARCH_USER,
 	props<{ searchValue: string }>()
 );
 export const searchUserSuccess = createAction(
 	SEARCH_USER_SUCCESS,
-	props<{ userList: User[], totalResults: number }>()
+	props<{ userList: User[]; totalResults: number }>()
 );
 
 export const searchUserFailure = createAction(
@@ -23,7 +24,8 @@ export const searchUserFailure = createAction(
 	props<{ payload: any }>()
 );
 
-export const loadMoreUsers = createAction(LOAD_MORE_USERS,
+export const loadMoreUsers = createAction(
+	LOAD_MORE_USERS,
 	props<{ pageNum: number }>()
 );
 export const loadMoreUsersSuccess = createAction(
@@ -36,7 +38,4 @@ export const loadMoreUsersFailure = createAction(
 	props<{ payload: any }>()
 );
 
-export const clearUserList = createAction(
-	CLEAR_USER_LIST
-);
-
+export const clearUserList = createAction(CLEAR_USER_LIST);

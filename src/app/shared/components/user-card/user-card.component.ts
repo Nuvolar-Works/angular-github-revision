@@ -4,17 +4,18 @@ import { EventEmitter, Output } from '@angular/core';
 import { User } from '@shared/models';
 
 @Component({
-    selector: 'app-user-card',
-    templateUrl: './user-card.component.html',
-    styleUrls: ['./user-card.component.scss'],
-    standalone: false
+	selector: 'app-user-card',
+	templateUrl: './user-card.component.html',
+	styleUrls: ['./user-card.component.scss'],
+	standalone: false
 })
 export class UserCardComponent {
-  @Input() user: User | undefined = {} as User;
-  @Output() onCardClick = new EventEmitter<string>();
+	@Input() user: User | undefined = {} as User;
+	@Output() onCardClick = new EventEmitter<string>();
 
-  public onClick(userLogin: string | undefined): void {
-    if(userLogin !== undefined){
-    this.onCardClick.emit(userLogin);}
-  }
+	public onClick(userLogin: string | undefined): void {
+		if (userLogin !== undefined) {
+			this.onCardClick.emit(userLogin);
+		}
+	}
 }

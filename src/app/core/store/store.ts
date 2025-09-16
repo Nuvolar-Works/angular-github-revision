@@ -1,12 +1,5 @@
-import * as fromRouter from '@ngrx/router-store';
 import * as fromUser from './entity/user';
 import * as fromUserDetails from './view/user-details';
-
-import {
-	ActivatedRouteSnapshot,
-	Params,
-	RouterStateSnapshot
-} from '@angular/router';
 
 import { ActionReducerMap } from '@ngrx/store';
 
@@ -18,7 +11,7 @@ export interface AppState {
 // Combine here all reducers
 export const AppReducers: ActionReducerMap<AppState> = {
 	user: fromUser.userReducer,
-	userDetails: fromUserDetails.userDetailsReducer,
+	userDetails: fromUserDetails.userDetailsReducer
 };
 
 // Place effects here
@@ -29,7 +22,6 @@ export const AppEffects = [
 
 // Add initialAppState for fallback
 export const initialAppState: AppState = {
-  user: fromUser.initialUserState,
-  userDetails: fromUserDetails.initialUserDetailsState
+	user: fromUser.initialUserState,
+	userDetails: fromUserDetails.initialUserDetailsState
 };
-

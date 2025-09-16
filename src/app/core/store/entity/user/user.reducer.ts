@@ -7,7 +7,7 @@ import { User } from '@shared/models';
 
 export const userAdapter = createEntityAdapter<User>();
 
-export interface UserState extends EntityState<User>{
+export interface UserState extends EntityState<User> {
 	isUserListLoading: boolean;
 	currentPage: number;
 	searchValue: string;
@@ -19,7 +19,6 @@ const initialState: UserState = userAdapter.getInitialState({
 	currentPage: 0,
 	searchValue: '',
 	totalResults: 0
-	
 });
 
 export const initialUserState = initialState;
@@ -31,12 +30,14 @@ const userReducerFn = createReducer(
 		isUserListLoading: true,
 		searchValue
 	})),
-	on(userActions.searchUserSuccess, (state, { userList, totalResults }) => userAdapter.setAll(userList, {
+	on(userActions.searchUserSuccess, (state, { userList, totalResults }) =>
+		userAdapter.setAll(userList, {
 			...state,
 			isUserListLoading: false,
 			currentPage: 1,
 			totalResults
-	})),
+		})
+	),
 	on(userActions.searchUserFailure, (state, { payload }) => ({
 		...state,
 		isUserListLoading: false
@@ -46,20 +47,24 @@ const userReducerFn = createReducer(
 		isUserListLoading: true,
 		currentPage: pageNum
 	})),
-	on(userActions.loadMoreUsersSuccess, (state, { userList }) => userAdapter.addMany(userList, {
+	on(userActions.loadMoreUsersSuccess, (state, { userList }) =>
+		userAdapter.addMany(userList, {
 			...state,
 			isUserListLoading: false
-	})),
+		})
+	),
 	on(userActions.loadMoreUsersFailure, (state, { payload }) => ({
 		...state,
 		isUserListLoading: false
 	})),
-	on(userActions.clearUserList, (state) => userAdapter.removeAll({
-		...state,
-		currentPage: 0,
-		totalResults: 0,
-		searchValue: ''
-	}))
+	on(userActions.clearUserList, (state) =>
+		userAdapter.removeAll({
+			...state,
+			currentPage: 0,
+			totalResults: 0,
+			searchValue: ''
+		})
+	)
 );
 
 export function userReducer(state: UserState | undefined, action: Action) {

@@ -2,7 +2,12 @@ import * as fromUserSelectors from './user-details.selectors';
 import * as userActions from './user-details.actions';
 
 import { Store, select } from '@ngrx/store';
-import { User, UserDetails, UserFollower, UserRepository } from '@shared/models';
+import {
+	User,
+	UserDetails,
+	UserFollower,
+	UserRepository
+} from '@shared/models';
 
 import { AppState } from '@app/store';
 import { Injectable } from '@angular/core';
@@ -12,7 +17,6 @@ import { Observable } from 'rxjs';
 	providedIn: 'root'
 })
 export class UserDetailsFacadeService {
-	
 	userInfo$: Observable<UserDetails | null>;
 	userRepos$: Observable<UserRepository[] | null>;
 	userFollowers$: Observable<UserFollower[] | null>;
@@ -21,9 +25,7 @@ export class UserDetailsFacadeService {
 	isUserFollowersLoading$: Observable<boolean>;
 
 	constructor(private store: Store<AppState>) {
-		this.userInfo$ = this.store.pipe(
-			select(fromUserSelectors.getUserInfo)
-		);
+		this.userInfo$ = this.store.pipe(select(fromUserSelectors.getUserInfo));
 		this.userRepos$ = this.store.pipe(
 			select(fromUserSelectors.getUserRepos)
 		);
@@ -42,14 +44,14 @@ export class UserDetailsFacadeService {
 	}
 
 	getUserDetails(userLogin: string): void {
-		this.store.dispatch(userActions.loadUserDetails({userLogin}));
+		this.store.dispatch(userActions.loadUserDetails({ userLogin }));
 	}
 
 	getUserRepos(userLogin: string): void {
-		this.store.dispatch(userActions.loadUserRepositories({userLogin}));
+		this.store.dispatch(userActions.loadUserRepositories({ userLogin }));
 	}
 
 	getUserFollowers(userLogin: string): void {
-		this.store.dispatch(userActions.loadUserFollowers({userLogin}));
+		this.store.dispatch(userActions.loadUserFollowers({ userLogin }));
 	}
 }

@@ -4,7 +4,13 @@ import * as userActions from './user.actions';
 import * as userSelectors from './user.selectors';
 
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, mergeMap, switchMap, withLatestFrom } from 'rxjs/operators';
+import {
+	catchError,
+	map,
+	mergeMap,
+	switchMap,
+	withLatestFrom
+} from 'rxjs/operators';
 
 import { AppState } from '../../store';
 import { GithubService } from 'src/app/core/services/github.service';
@@ -20,8 +26,7 @@ export class UserEffects {
 		private action$: Actions,
 		private store: Store<AppState>,
 		private router: Router,
-		private githubService: GithubService,
-
+		private githubService: GithubService
 	) {}
 
 	searchUsers$ = createEffect(() =>
@@ -29,16 +34,19 @@ export class UserEffects {
 			ofType(userActions.searchUser),
 			switchMap((action) =>
 				this.githubService.searchUsers(action.searchValue).pipe(
-					map((response: {userList: User[], totalResults: number}) => {
-						
-
-						return {
-							type: userActions.SEARCH_USER_SUCCESS,
-							userList: response.userList,
-							totalResults: response.totalResults
-						};
-					}),
-					catchError((error) => {						
+					map(
+						(response: {
+							userList: User[];
+							totalResults: number;
+						}) => {
+							return {
+								type: userActions.SEARCH_USER_SUCCESS,
+								userList: response.userList,
+								totalResults: response.totalResults
+							};
+						}
+					),
+					catchError((error) => {
 						return of({
 							type: userActions.SEARCH_USER_FAILURE,
 							payload: error
@@ -52,24 +60,31 @@ export class UserEffects {
 	loadMoreUsers$ = createEffect(() =>
 		this.action$.pipe(
 			ofType(userActions.loadMoreUsers),
-			withLatestFrom(this.store.select(userSelectors.getCurrentSearchValue)),
+			withLatestFrom(
+				this.store.select(userSelectors.getCurrentSearchValue)
+			),
 			mergeMap(([action, searchValue]) =>
-				this.githubService.searchUsers(searchValue, action.pageNum).pipe(
-					map((response: {userList: User[], totalResults: number}) => {
-						
-
-						return {
-							type: userActions.LOAD_MORE_USERS_SUCCESS,
-							userList: response.userList
-						};
-					}),
-					catchError((error) => {						
-						return of({
-							type: userActions.LOAD_MORE_USERS_FAILURE,
-							payload: error
-						});
-					})
-				)
+				this.githubService
+					.searchUsers(searchValue, action.pageNum)
+					.pipe(
+						map(
+							(response: {
+								userList: User[];
+								totalResults: number;
+							}) => {
+								return {
+									type: userActions.LOAD_MORE_USERS_SUCCESS,
+									userList: response.userList
+								};
+							}
+						),
+						catchError((error) => {
+							return of({
+								type: userActions.LOAD_MORE_USERS_FAILURE,
+								payload: error
+							});
+						})
+					)
 			)
 		)
 	);

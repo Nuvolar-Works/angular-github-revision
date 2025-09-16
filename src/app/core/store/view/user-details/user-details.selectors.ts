@@ -2,7 +2,8 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 import { UserDetailsState } from './user-details.reducer';
 
-export const getUserDetailsState = createFeatureSelector<UserDetailsState>('userDetails');
+export const getUserDetailsState =
+	createFeatureSelector<UserDetailsState>('userDetails');
 
 export const getDetailsLoadingState = createSelector(
 	getUserDetailsState,

@@ -25,8 +25,9 @@ export const getCurrentSearchValue = createSelector(
 );
 
 export const getPageLimitState = createSelector(
-	getUserState, getTotalUsers,
+	getUserState,
+	getTotalUsers,
 	(state: UserState, totalUsers: number) => {
-		return state?.totalResults === totalUsers
+		return state?.totalResults === totalUsers;
 	}
 );

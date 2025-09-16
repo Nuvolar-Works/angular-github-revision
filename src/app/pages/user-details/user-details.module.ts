@@ -5,11 +5,11 @@ import { SharedModule } from '../../shared/shared.module';
 import { UserDetailsComponent } from './user-details.component';
 
 @NgModule({
-  declarations: [UserDetailsComponent],
-  imports: [
-    CommonModule,
-    SharedModule,
-    RouterModule.forChild([{ path: '', component: UserDetailsComponent }])
-  ]
+	declarations: [UserDetailsComponent],
+	imports: [
+		CommonModule,
+		SharedModule,
+		RouterModule.forChild([{ path: '', component: UserDetailsComponent }])
+	]
 })
-export class UserDetailsModule { }
+export class UserDetailsModule {}

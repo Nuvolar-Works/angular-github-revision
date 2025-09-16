@@ -6,7 +6,7 @@ import { UserDetails, UserFollower, UserRepository } from '@shared/models';
 
 export const userDetailsAdapter = createEntityAdapter<UserDetails>();
 
-export interface UserDetailsState extends EntityState<UserDetails>{
+export interface UserDetailsState extends EntityState<UserDetails> {
 	isUserInfoLoading: boolean;
 	isUserReposLoading: boolean;
 	isUserFollowersLoading: boolean;
@@ -33,40 +33,44 @@ const userReducerFn = createReducer(
 		isUserInfoLoading: true
 	})),
 	on(userActions.loadUserDetailsSuccess, (state, { userDetails }) => ({
-			...state,
-			userInfo: userDetails,
-			isUserInfoLoading: false
+		...state,
+		userInfo: userDetails,
+		isUserInfoLoading: false
 	})),
 	on(userActions.loadUserRepositories, (state) => ({
 		...state,
 		isUserReposLoading: true
 	})),
 	on(userActions.loadUserRepositoriesSuccess, (state, { userRepos }) => ({
-			...state,
-			userRepos,
-			isUserReposLoading: false
+		...state,
+		userRepos,
+		isUserReposLoading: false
 	})),
 	on(userActions.loadUserFollowers, (state) => ({
 		...state,
 		isUserFollowersLoading: true
 	})),
 	on(userActions.loadUserFollowersSuccess, (state, { userFollowers }) => ({
-			...state,
-			userFollowers,
-			isUserFollowersLoading: false
+		...state,
+		userFollowers,
+		isUserFollowersLoading: false
 	})),
 	on(
-		userActions.loadUserDetailsFailure, 
-		userActions.loadUserRepositoriesFailure, 
-		userActions.loadUserFollowersFailure, 
+		userActions.loadUserDetailsFailure,
+		userActions.loadUserRepositoriesFailure,
+		userActions.loadUserFollowersFailure,
 		(state, { payload }) => ({
-		...state,
-		isUserInfoLoading: false,
-		isUserReposLoading: false,
-		isUserFollowersLoading: false
-	}))
+			...state,
+			isUserInfoLoading: false,
+			isUserReposLoading: false,
+			isUserFollowersLoading: false
+		})
+	)
 );
 
-export function userDetailsReducer(state: UserDetailsState | undefined, action: Action) {
+export function userDetailsReducer(
+	state: UserDetailsState | undefined,
+	action: Action
+) {
 	return userReducerFn(state, action);
 }
