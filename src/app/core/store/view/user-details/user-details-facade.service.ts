@@ -54,4 +54,7 @@ export class UserDetailsFacadeService {
 	getUserFollowers(userLogin: string): void {
 		this.store.dispatch(userActions.loadUserFollowers({ userLogin }));
 	}
+	clearUserInfo(): void {
+		this.store.dispatch(userActions.clearUserInfo());
+	}
 }

@@ -13,6 +13,8 @@ export const LOAD_USER_FOLLOWERS = '[USER] LOAD USER FOLLOWERS';
 export const LOAD_USER_FOLLOWERS_SUCCESS = '[USER] LOAD USER FOLLOWERS SUCCESS';
 export const LOAD_USER_FOLLOWERS_FAILURE = '[USER] LOAD USER FOLLOWERS FAILURE';
 
+export const CLEAR_USER_INFO = '[USER] CLEAR USER INFO';
+
 export const loadUserDetails = createAction(
 	LOAD_USER_DETAILS,
 	props<{ userLogin: string }>()
@@ -51,3 +53,4 @@ export const loadUserFollowersFailure = createAction(
 	LOAD_USER_FOLLOWERS_FAILURE,
 	props<{ payload: any }>()
 );
+export const clearUserInfo = createAction(CLEAR_USER_INFO);

@@ -1,5 +1,5 @@
 import { ActivatedRoute, Router } from '@angular/router';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UserDetails, UserFollower, UserRepository } from '@shared/models';
 
 import { API_CONSTANTS } from '@shared/constants';
@@ -12,7 +12,7 @@ import { UserDetailsFacadeService } from '@app/store';
 	styleUrls: ['./user-details.component.scss'],
 	standalone: false
 })
-export class UserDetailsComponent implements OnInit {
+export class UserDetailsComponent implements OnInit, OnDestroy {
 	userInfo$: Observable<UserDetails | null>;
 	userRepos$: Observable<UserRepository[] | null>;
 	userFollowers$: Observable<UserFollower[] | null>;
@@ -43,6 +43,10 @@ export class UserDetailsComponent implements OnInit {
 			this.userDetailsFacade.getUserRepos(userLogin);
 			this.userDetailsFacade.getUserFollowers(userLogin);
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.userDetailsFacade.clearUserInfo();
 	}
 
 	public onNavigateToUserSearch(): void {

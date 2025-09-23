@@ -65,7 +65,13 @@ const userReducerFn = createReducer(
 			isUserReposLoading: false,
 			isUserFollowersLoading: false
 		})
-	)
+	),
+	on(userActions.clearUserInfo, (state) => ({
+		...state,
+		userInfo: null,
+		userRepos: null,
+		userFollowers: null
+	}))
 );
 
 export function userDetailsReducer(
