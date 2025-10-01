@@ -18,6 +18,7 @@ export class UserListComponent {
 	public minCharsNeeded: number = 3;
 	public userList$: Observable<User[]>;
 	public isUserListLoading$: Observable<boolean>;
+	public isUserListLoaded$: Observable<boolean>;
 	public isUserListLimitReached$: Observable<boolean>;
 	public searchControl: FormControl = new FormControl('');
 	private currentPage: number = 0;
@@ -29,6 +30,7 @@ export class UserListComponent {
 		this.userFacade.clearUserList();
 		this.userList$ = this.userFacade.userList$;
 		this.isUserListLoading$ = this.userFacade.isUserListLoading$;
+		this.isUserListLoaded$ = this.userFacade.isUserListLoaded$;
 		this.isUserListLimitReached$ = this.userFacade.isUserListLimitReached$;
 		this.searchControl.valueChanges
 			.pipe(

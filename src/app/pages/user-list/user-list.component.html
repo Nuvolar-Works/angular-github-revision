@@ -53,7 +53,7 @@
 	<ng-template #noResultsTemplate>
 		<p
 			*ngIf="
-				!(isUserListLoading$ | async) &&
+				(isUserListLoaded$ | async) &&
 				searchControl.value?.length >= minCharsNeeded
 			"
 		>

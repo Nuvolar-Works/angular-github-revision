@@ -9,6 +9,7 @@ export const userAdapter = createEntityAdapter<User>();
 
 export interface UserState extends EntityState<User> {
 	isUserListLoading: boolean;
+	isUserListLoaded: boolean;
 	currentPage: number;
 	searchValue: string;
 	totalResults: number;
@@ -16,6 +17,7 @@ export interface UserState extends EntityState<User> {
 
 const initialState: UserState = userAdapter.getInitialState({
 	isUserListLoading: false,
+	isUserListLoaded: false,
 	currentPage: 0,
 	searchValue: '',
 	totalResults: 0
@@ -34,6 +36,7 @@ const userReducerFn = createReducer(
 		userAdapter.setAll(userList, {
 			...state,
 			isUserListLoading: false,
+			isUserListLoaded: true,
 			currentPage: 1,
 			totalResults
 		})

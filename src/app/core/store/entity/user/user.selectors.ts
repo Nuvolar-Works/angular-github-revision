@@ -14,6 +14,11 @@ export const getLoadingState = createSelector(
 	(state: UserState) => state.isUserListLoading
 );
 
+export const getLoadedState = createSelector(
+	getUserState,
+	(state: UserState) => state.isUserListLoaded
+);
+
 export const getCurrentPage = createSelector(
 	getUserState,
 	(state: UserState) => state.currentPage
