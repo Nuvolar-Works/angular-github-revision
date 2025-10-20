@@ -73,11 +73,12 @@ Your work will be evaluated on correctness, architecture, code quality, and main
 
 ## Deliverables
 
-- Push your code to a **private GitHub repository**.  
+- Upload the project to Devskiller (make sure to delete any hidden files such as __MACOSX folder, node_modules, etc).
+- If you can't upload the project to Devskiller, push your code to a **private GitHub repository**.  
 - Deploy it (e.g., **Vercel, Netlify, Firebase Hosting**).  
 - Share with us:  
-  - The **repository link**  
-  - The **deployed application**  
+  - The **repository link** if the project was not uploaded to devskiller
+  - The link to the **deployed application** in the **THOUGHTS.md** file.
   - Your reflections in a **THOUGHTS.md** file (what you changed, why, and what you would improve if you had more time).  
 
 ---
