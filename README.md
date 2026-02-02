@@ -68,6 +68,8 @@ Your work will be evaluated on correctness, architecture, code quality, and main
 - [ ] 🧩 **Add DTOs (optional)** – Map GitHub API responses to strongly typed DTOs.  
 - [ ] 🧹 **Linting & Prettier setup** – Configure ESLint + Prettier with consistent rules to enforce clean code.  
 - [ ] ⚙️ **CI/CD pipeline** – Add a simple GitHub Action for linting/tests/build to simulate production readiness.  
+- [ ] 🤖 **AI Assistant Configuration** – Include a folder structure with instructions, hooks, and skills for AI assistants (e.g., Copilot, Cursor, Antigravity). The specific folder structure is not important—focus on providing useful prompts and configurations.  
+- [ ] 💬 **Prompting History** – Share your prompting history to demonstrate how you interacted with AI tools during development.  
 
 ---
 
